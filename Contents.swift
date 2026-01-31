@@ -5,10 +5,16 @@
  3. Перехват ошибки при вызове verifyAge внутри print не требуется.
  */
 
-// В этом месте нужно описать собственный тип ошибок.
+enum AgeError: Error {
+    case minorUser(age: Int)
+}
 
 func verifyAge(_ age: UInt) throws -> Bool {
-    return true // Вместо этой строки напишите ваше решение.
+    guard age >= 18 else {
+        throw AgeError.minorUser(age: Int(age))
+    }
+    
+    return true
 }
 
 print(try verifyAge(20))
